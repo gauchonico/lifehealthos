@@ -10,7 +10,10 @@ import ProductCapabilityGrid from "@/components/products/ProductCapabilityGrid";
 import ProductConnections from "@/components/products/ProductConnections";
 import CTABanner from "@/components/shared/CTABanner";
 import { products } from "@/lib/productData";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { productSeo, productFaqs } from "@/lib/productSeo";
+import ProductFAQ from "@/components/products/ProductFAQ";
+import JsonLd from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return Object.keys(products).map((productId) => ({ productId }));
@@ -24,10 +27,12 @@ export async function generateMetadata({
   const { productId } = await params;
   const product = products[productId as keyof typeof products];
   if (!product) return {};
+  const seo = productSeo[productId as keyof typeof productSeo];
   return pageMetadata({
-    title: product.name,
-    description: product.description,
+    title: seo?.title ?? product.name,
+    description: seo?.description ?? product.description,
     path: `/products/${productId}`,
+    image: seo && "image" in seo ? seo.image : undefined,
   });
 }
 
@@ -61,11 +66,48 @@ export default async function ProductPage({
     subtitle: "Talk with our team about how this connected capability can support your healthcare model.",
   };
 
+  const seo = productSeo[productId as keyof typeof productSeo];
+  const faqs = productFaqs(productId, product);
+  const url = `${SITE_URL}/products/${productId}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: product.name,
+      ...(seo && "alternateName" in seo ? { alternateName: seo.alternateName } : {}),
+      description: seo?.description ?? product.description,
+      url,
+      applicationCategory: seo?.applicationCategory ?? "MedicalApplication",
+      operatingSystem: seo?.operatingSystem ?? "Web",
+      featureList: product.capabilities,
+      audience: { "@type": "Audience", audienceType: product.audience },
+      ...(seo && "image" in seo ? { image: `${SITE_URL}${seo.image}` } : {}),
+      ...(seo && "downloadLinks" in seo ? { installUrl: seo.downloadLinks.map((l) => l.url) } : {}),
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 3, name: product.name, item: url },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       {CustomHero ? <CustomHero /> : <ProductHero product={product} />}
       <ProductCapabilityGrid product={product} />
       <ProductConnections product={product} />
+      <ProductFAQ productName={product.name} faqs={faqs} downloadLinks={seo && "downloadLinks" in seo ? seo.downloadLinks : undefined} />
       <CTABanner headline={cta.headline} subtitle={cta.subtitle} />
     </>
   );

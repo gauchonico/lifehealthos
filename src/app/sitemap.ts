@@ -1,17 +1,20 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { client } from "@/sanity/client";
 import { allPostSlugsQuery, allResourceSlugsQuery, allNewsSlugsQuery, allSolutionSlugsQuery } from "@/sanity/queries";
 import { products } from "@/lib/productData";
 
 export const dynamic = "force-static";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lhn.lifehealth.global";
+const siteUrl = SITE_URL;
 
 const staticRoutes = [
   "",
   "/about",
   "/platform",
   "/pricing",
+  "/pricing/estimator",
+  "/products",
   "/contact",
   "/capabilities",
   "/data-analytics",

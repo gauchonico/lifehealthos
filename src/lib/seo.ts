@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+/** Canonical site origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL on Vercel. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.lifehealth.global").replace(/\/$/, "");
+
 /**
  * Builds page-specific title/description/canonical/OG/Twitter metadata.
  * `path` must be the page's own route (e.g. "/about") — without this,

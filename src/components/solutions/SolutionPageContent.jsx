@@ -14,7 +14,6 @@ import PlatformMapPreview from "@/components/shared/PlatformMapPreview";
 import DashboardShowcase from "@/components/shared/DashboardShowcase";
 import { SOLUTION_DASHBOARDS } from "@/lib/solutionDashboards";
 import { Image } from "@/components/ui/image";
-import { base44Path } from "@/lib/base44";
 
 const iconMap = {
   Building2, Stethoscope, FlaskConical, Microscope, Landmark, Shield,
@@ -111,7 +110,7 @@ export default function SolutionPageContent({ solution }) {
             </h1>
             <p className="text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">{solution.coreMessage}</p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href={base44Path("/pricing/estimator")} className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-colors">
+              <a href={"/pricing/estimator"} className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-colors">
                 Estimate Pricing <ArrowRight className="w-4 h-4" />
               </a>
               <Link href="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 border border-slate-600 hover:border-slate-400 text-white font-semibold rounded-xl transition-colors">
@@ -262,7 +261,7 @@ export default function SolutionPageContent({ solution }) {
             ))}
           </div>
           <div className="text-center">
-            <a href={base44Path("/pricing/estimator")} className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-500/20">
+            <a href={"/pricing/estimator"} className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-500/20">
               Estimate Your Solution <ArrowRight className="w-4 h-4" />
             </a>
           </div>

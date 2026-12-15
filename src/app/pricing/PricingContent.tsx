@@ -4,7 +4,6 @@ import { ArrowRight, Users, Building2, Cloud, Link2, Headphones, Settings } from
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
 import CTABanner from "@/components/shared/CTABanner";
-import { base44Path } from "@/lib/base44";
 
 const pricingFactors = [
   { icon: Users, title: "Users & Scale", desc: "Based on the number of users, facilities, and population served." },
@@ -61,7 +60,7 @@ export default function Pricing() {
           </div>
           <div className="text-center">
             <a
-              href={base44Path("/pricing/estimator")}
+              href={"/pricing/estimator"}
               className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-500/20"
             >
               Estimate Your Solution <ArrowRight className="w-4 h-4" />

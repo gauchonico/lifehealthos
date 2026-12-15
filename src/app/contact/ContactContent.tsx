@@ -1,15 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Mail, MapPin, Send } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import SectionHeading from "@/components/shared/SectionHeading";
+import { submitContact } from "./actions";
 
 export default function Contact() {
   const [form, setForm] = useState({
     name: "", title: "", organization: "", email: "", phone: "",
-    country: "", organization_type: "", message: "", preferred_meeting_method: "video_call"
+    country: "", organization_type: "", message: "",
   });
+  // Honeypot: hidden from people, catches form-filling bots.
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
@@ -20,20 +24,17 @@ export default function Contact() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      // TODO: wire this up to a form-to-email service (e.g. Formspree,
-      // Web3Forms) — this is a fully static site with no backend of its
-      // own, so submission has to go to a third-party endpoint from here.
-      // Example (Formspree): await fetch("https://formspree.io/f/xxxxxxx", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json", Accept: "application/json" },
-      //   body: JSON.stringify({ ...form, source_page: "contact" }),
-      // });
-      throw new Error("Contact form submission is not wired up yet.");
-    } catch {
-      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
-      setSubmitting(false);
-      return;
+      const res = await submitContact({ ...form, website });
+      if (!res.ok) throw new Error(res.error);
+      setSubmitted(true);
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
     }
+    setSubmitting(false);
   };
 
   if (submitted) {
@@ -45,7 +46,7 @@ export default function Contact() {
           </div>
           <h2 className="font-heading font-bold text-2xl text-navy-900 mb-3">Thank you for reaching out</h2>
           <p className="text-slate-500 mb-6">Our team will review your inquiry and contact you within one business day.</p>
-          <a href="/" className="text-teal-500 hover:text-teal-600 font-medium">← Back to Home</a>
+          <Link href="/" className="text-teal-500 hover:text-teal-600 font-medium">← Back to Home</Link>
         </div>
       </div>
     );
@@ -105,6 +106,16 @@ export default function Contact() {
                   className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-300 resize-none"
                 />
               </div>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
               <button
                 type="submit"
                 disabled={submitting}

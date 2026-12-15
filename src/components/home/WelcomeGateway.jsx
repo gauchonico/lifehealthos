@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, LogIn, UserPlus, Compass, Calculator } from "lucide-react";
-import { base44Path } from "@/lib/base44";
 
 export default function WelcomeGateway() {
   return (
@@ -16,7 +15,7 @@ export default function WelcomeGateway() {
           <Link href="/#solutions" className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-xl transition-colors">
             Explore Solutions <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-          <a href={base44Path("/pricing/estimator")} className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-teal-200 hover:border-teal-400 text-teal-700 text-sm font-semibold rounded-xl transition-colors">
+          <a href={"/pricing/estimator"} className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-teal-200 hover:border-teal-400 text-teal-700 text-sm font-semibold rounded-xl transition-colors">
             <Calculator className="w-3.5 h-3.5" /> Estimate Your Solution
           </a>
         </div>

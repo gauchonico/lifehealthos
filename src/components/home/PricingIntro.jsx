@@ -3,7 +3,6 @@
 import { Users, Building2, Heart, FlaskConical, Microscope, Layers, Cloud, Link2, Headphones, ArrowRight, Settings } from "lucide-react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { base44Path } from "@/lib/base44";
 
 const drivers = [
   { icon: Users, label: "Number of users" },
@@ -47,7 +46,7 @@ export default function PricingIntro() {
         </div>
         <div className="text-center">
           <a
-            href={base44Path("/pricing/estimator")}
+            href={"/pricing/estimator"}
             className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-500/20"
           >
             Estimate Your Solution

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight, Stethoscope, FlaskConical, Video, Sparkles, BarChart3, Link2, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { base44Path } from "@/lib/base44";
 
 const outcomeAreas = [
   { icon: Stethoscope, label: "Clinical Care", desc: "Comprehensive EHR and care coordination", tone: "bg-sky-50 text-sky-600", href: "/solutions/hospitals" },
@@ -77,7 +76,7 @@ export default function FeaturedSolution() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-          <a href={base44Path("/pricing/estimator")} className="inline-flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors">
+          <a href={"/pricing/estimator"} className="inline-flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-colors">
             Estimate Pricing
           </a>
           <Link href="/solutions/hospitals" className="inline-flex items-center gap-2 px-6 py-3 border-2 border-slate-200 hover:border-teal-300 text-navy-900 font-semibold rounded-xl transition-colors">

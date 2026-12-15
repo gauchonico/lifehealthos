@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronUp, CheckCircle, ArrowLeft } from "lucide-react";
 import CTABanner from "@/components/shared/CTABanner";
 import PillarDeepDiveModal from "@/components/ltc/PillarDeepDiveModal";
-import { base44Path } from "@/lib/base44";
 
 const journey = [
   {
@@ -277,7 +276,7 @@ export default function LongTermCare() {
               <Link href="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-all shadow-lg shadow-teal-500/25">
                 Book a Strategy Session <ArrowRight className="w-4 h-4" />
               </Link>
-              <a href={base44Path("/pricing/estimator")} className="inline-flex items-center gap-2 px-7 py-3.5 border border-slate-600 hover:border-slate-400 text-white font-semibold rounded-xl transition-colors">
+              <a href={"/pricing/estimator"} className="inline-flex items-center gap-2 px-7 py-3.5 border border-slate-600 hover:border-slate-400 text-white font-semibold rounded-xl transition-colors">
                 Estimate Your Solution
               </a>
             </div>
